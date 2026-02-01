@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIRA System - National Identification & Registration Authority</title>
+  <style>
+    /* ===== RESET & BASE STYLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #0044cc;
+      --primary-dark: #0033aa;
+      --primary-light: #0066ff;
+      --secondary-color: #28a745;
+      --secondary-dark: #218838;
+      --light-bg: #f8faff;
+      --dark-bg: #333;
+      --text-dark: #333;
+      --text-light: #666;
+      --text-white: #fff;
+      --border-color: #e0e6ff;
+      --success-color: #28a745;
+      --error-color: #dc3545;
+      --warning-color: #ffc107;
+      --shadow: 0 4px 12px rgba(0, 68, 204, 0.1);
+      --shadow-heavy: 0 10px 30px rgba(0, 68, 204, 0.2);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ===== NAVIGATION BAR ===== */
+    nav {
+      background-color: var(--primary-color);
+      padding: 15px 30px;
+      color: var(--text-white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo i {
+      font-size: 28px;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    nav a i {
+      font-size: 18px;
+    }
+
+    /* ===== HEADER SECTION ===== */
+    header {
+      background: linear-gradient(rgba(0, 68, 204, 0.9), rgba(0, 102, 204, 0.9)), url('https://images.unsplash.com/photo-1551135049-8a33b2f2c3c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--text-white);
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: 3.5em;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: 1.4em;
+      max-width: 800px;
+      margin: 30px auto;
+      line-height: 1.8;
+    }
+
+    .header-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    /* ===== BUTTON STYLES ===== */
+    .btn {
+      background-color: var(--primary-color);
+      color: var(--text-white);
+      padding: 15px 35px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 68, 204, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary-dark);
+    }
+
+    /* ===== MODAL STYLES ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .modal-content {
+      background-color: white;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-heavy);
+      overflow: hidden;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .modal-header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 25px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .modal-body {
+      padding: 30px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    /* ===== FORM STYLES ===== */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      outline: none;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: white;
+    }
+
+    .form-textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 16px;
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .form-col {
+      flex: 1;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .form-actions .btn {
+      flex: 1;
+      padding: 16px;
+      font-size: 18px;
+    }
+
+    .error-message {
+      color: var(--error-color);
+      font-size: 14px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .success-message {
+      background-color: #d4edda;
+      color: var(--success-color);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .success-message.show {
+      display: block;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    /* ===== SEARCH RESULTS ===== */
+    .search-results {
+      display: none;
+      margin-top: 30px;
+      background-color: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      border: 2px solid var(--border-color);
+    }
+
+    .search-results.active {
+      display: block;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .result-item {
+      padding: 15px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .result-label {
+      font-weight: bold;
+      color: var(--primary-color);
+      display: inline-block;
+      width: 180px;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-light);
+    }
+
+    /* ===== CONTENT SECTION ===== */
+    .content {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-top: -30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .content h2 {
+      color: var(--primary-color);
+      border-bottom: 3px solid var(--primary-color);
+      padding-bottom: 15px;
+      margin-top: 60px;
+      margin-bottom: 30px;
+      font-size: 32px;
+    }
+
+    .content p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      color: var(--text-light);
+    }
+
+    /* ===== SERVICES GRID ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background-color: #f8f9fa;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--primary-color);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .service-card i {
+      font-size: 48px;
+      color: var(--primary-color);
+      margin-bottom: 25px;
+    }
+
+    .service-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+    }
+
+    /* ===== ID CARD PREVIEW ===== */
+    .id-card-preview {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      color: white;
+      padding: 40px;
+      border-radius: 20px;
+      margin: 60px 0;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .id-photo {
+      width: 180px;
+      height: 220px;
+      background-color: white;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: linear-gradient(45deg, #ddd, #fff);
+    }
+
+    .id-details {
+      flex-grow: 1;
+    }
+
+    .id-details h3 {
+      margin-top: 0;
+      font-size: 2em;
+      margin-bottom: 25px;
+    }
+
+    .id-label {
+      font-weight: bold;
+      display: inline-block;
+      width: 200px;
+      color: #cce0ff;
+      margin-bottom: 10px;
+    }
+
+    /* ===== SEARCH BOX ===== */
+    .search-box {
+      background-color: #e6f0ff;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      margin: 60px 0;
+    }
+
+    .search-box h2 {
+      color: var(--primary-color);
+      margin-top: 0;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .search-input {
+      width: 70%;
+      padding: 18px 25px;
+      border: 2px solid var(--primary-color);
+      border-radius: 12px;
+      font-size: 16px;
+      margin-right: 15px;
+    }
+
+    /* ===== STATISTICS ===== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 30px;
+      background-color: #f8f9fa;
+      border-radius: 15px;
+    }
+
+    .stat-number {
+      font-size: 3em;
+      font-weight: bold;
+      color: var(--primary-color);
+      display: block;
+    }
+
+    /* ===== VIDEO CONTAINER ===== */
+    .video-container {
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    iframe {
+      width: 80%;
+      max-width: 800px;
+      height: 450px;
+      border: none;
+      border-radius: 20px;
+      box-shadow: var(--shadow-heavy);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: var(--dark-bg);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      color: #cce0ff;
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      margin: 30px 0;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 992px) {
+      header h1 {
+        font-size: 2.8em;
+      }
+      
+      header p {
+        font-size: 1.2em;
+      }
+      
+      .id-card-preview {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+      }
+      
+      .search-input {
+        width: 100%;
+        margin-bottom: 15px;
+      }
+      
+      .header-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 80px 20px;
+      }
+      
+      header h1 {
+        font-size: 2.2em;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .content {
+        padding: 50px 20px;
+      }
+      
+      iframe {
+        width: 95%;
+        height: 300px;
+      }
+      
+      .modal-content {
+        margin: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.8em;
+      }
+      
+      nav a {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+      
+      .btn {
+        padding: 12px 25px;
+        font-size: 16px;
+      }
+      
+      .content h2 {
+        font-size: 28px;
+      }
+      
+      .service-card, .stat-item {
+        padding: 20px;
+      }
+      
+      .modal-body {
+        padding: 20px;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-id-card"></i>
+        <span>NIRA System</span>
+      </div>
+      <div class="nav-links">
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="login.php" onclick="openModal('loginModal')"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="#services"><i class="fas fa-concierge-bell"></i> Adeegyada</a>
+        <a href="#about"><i class="fas fa-info-circle"></i> Nira System</a>
+        <a href="#contact"><i class="fas fa-phone-alt"></i> Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Section -->
+  <header id="home">
+    <div class="header-content fade-in">
+      <h1>National Identification & Registration Authority</h1>
+      <p>NIRA System waa nidaamka rasmi ah ee loogu talagalay diiwaangelinta iyo maareynta aqoonsiga guud ee dadweynaha Soomaaliyeed. Nidaamkan wuxuu sahliyaa in la sameeyo, la maareeyo iyo la xaqiijiyo aqoonsiga shakhsi ahaaneed.</p>
+      
+      <div class="header-buttons fade-in">
+        <a href="register_people.php" onclick="openModal('registerModal')" class="btn"><i class="fas fa-id-card"></i> Diiwaan Geli Hada</a>
+        <a href="search.php" onclick="openModal('searchModal')" class="btn btn-secondary"><i class="fas fa-search"></i> Raadi Aqoonsiga</a>
+      </div>
+    </div>
+  </header>
+
+
+
+  <!-- Content Section -->
+  <div class="content">
+    <h2>Ku soo dhawoow NIRA System</h2>
+    <p>NIRA System waa nidaamka ugu horreeya ee loogu talagalay diiwaangelinta iyo maamulka aqoonsiga shakhsi ahaaneed ee dadweynaha Soomaaliyeed. Waxaa nidaamkan lagu diiwaan gelin karaa dhamaan shacabka Soomaaliyeed si ay u helaan aqoonsi rasmi ah oo lagu aqoonsan yahay dhamaan hay'adaha dawladda iyo shirkadaha gaarka ah.</p>
+
+    <h2>Waa Maxay Aqoonsiga NIRA?</h2>
+    <p>Aqoonsiga NIRA waa aqoonsi rasmi ah oo ay bixiso dawladda Federaalka Soomaaliya. Aqoonsigan waa caddayn shakhsi ahaaneed oo lagu aqoonsan yahay dhamaan hay'adaha dawladda, bangiyada, isbitaalada, iyo dhammaan shirkadaha kale ee ka shaqeeya dalka.</p>
+    <p>Aqoonsiga NIRA waxaa lagu diiwaan gelin karaa qof kasta oo jira iyo dhalasho Soomaaliyeed ah, iyo sidoo kale shacabka ku nool dalka.</p>
+
+    <!-- ID Card Preview -->
+    <div class="id-card-preview fade-in">
+      <div class="id-photo"></div>
+      <div class="id-details">
+        <h3>Aqoonsiga NIRA</h3>
+        <p><span class="id-label">Magaca:</span> Axmed Maxamed Cali</p>
+        <p><span class="id-label">Lambarka Aqoonsiga:</span> NIRA-789456123</p>
+        <p><span class="id-label">Taariikhda Dhalashada:</span> 15/06/1985</p>
+        <p><span class="id-label">Jinsiga:</span> Lab</p>
+        <p><span class="id-label">Taariikhda Dhaca:</span> 12/08/2033</p>
+      </div>
+    </div>
+
+    <h2 id="services">Adeegyada NIRA System</h2>
+    <p>NIRA System waxay bixisaa adeegyo kala duwan oo loogu talagalay maamulka iyo diiwaangelinta aqoonsiga shakhsi ahaaneed:</p>
+
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <i class="fas fa-id-card"></i>
+        <h3>Diiwaangelinta Aqoonsiga</h3>
+        <p>Samee codsigaaga aqoonsi ugu horreysa adigoo isticmaalaya nidaamkan online ah.</p>
+      </div>
+      
+      <div class="service-card fade-in">
+        <i class="fas fa-sync-alt"></i>
+        <h3>Cusbooneysiin Aqoonsi</h3>
+        <p>Cusbooneysii macluumaadka aqoonsigaaga sida cinwaankaaga, sawirkaaga, iwm.</p>
+      </div>
+      
+      <div class="service-card fade-in">
+        <i class="fas fa-print"></i>
+        <h3>Dib U Bixinta Aqoonsi</h3>
+        <p>Codsato dib u bixinta aqoonsigaaga haddii aad lumisay ama ay burbuurtay.</p>
+      </div>
+      
+      <div class="service-card fade-in">
+        <i class="fas fa-search"></i>
+        <h3>Raadinta Aqoonsiga</h3>
+        <p>Kaasho nidaamka si aad u raadiso aqoonsigaaga iyo macluumaadkiisa.</p>
+      </div>
+      
+      <div class="service-card fade-in">
+        <i class="fas fa-certificate"></i>
+        <h3>Xaqiijinta Aqoonsiga</h3>
+        <p>Xaqiiji sawirka iyo saxda ah ee aqoonsiga shakhsi ahaaneed.</p>
+      </div>
+      
+      <div class="service-card fade-in">
+        <i class="fas fa-question-circle"></i>
+        <h3>Caawimaad & Su'aalaha</h3>
+        <p>Hel caawimaad iyo jawaabaha su'aalaha inta badan la is weydiiyo.</p>
+      </div>
+    </div>
+
+    <h2>Tirakoobka NIRA System</h2>
+    <p>NIRA System waxay maamushaa diiwaangelinta milyankan ka mid ah dadweynaha Soomaaliyeed:</p>
+
+    <div class="stats">
+      <div class="stat-item fade-in">
+        <span class="stat-number">8.2M+</span>
+        <span>Dad Diiwaan Geliyay</span>
+      </div>
+      <div class="stat-item fade-in">
+        <span class="stat-number">16</span>
+        <span>Gobolada Laga Helo</span>
+      </div>
+      <div class="stat-item fade-in">
+        <span class="stat-number">124</span>
+        <span>Xarumo Diiwaangelin</span>
+      </div>
+      <div class="stat-item fade-in">
+        <span class="stat-number">99.7%</span>
+        <span>Habka Xaqiijinta</span>
+      </div>
+    </div>
+
+    <!-- Video Section -->
+    <div class="video-container fade-in">
+      <iframe src="https://www.youtube.com/embed/wAwHZYnFhfY?si=bfrj9yEKXt_jeUw9" 
+              title="NIRA System Video" 
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+      </iframe>
+    </div>
+
+    <h2 id="about">NIRA System</h2>
+    <p>National Identification & Registration Authority (NIRA) waa hay'ad dawladeed oo mas'uul ka ah maamulka iyo diiwaangelinta aqoonsiga guud ee dadweynaha Soomaaliyeed. NIRA waxay samaysaa nidaamka diiwaangelinta ee loo baahan yahay si loo xaqiijiyo aqoonsiga shakhsi ahaaneed ee dadweynaha.</p>
+    <p>NIRA System waa nidaamka onlineka ah ee loogu talagalay in shacabku ay iska diiwaan geliyaan, cusbooneysiiyaan, iyo maamulaan aqoonsigooda shakhsi ahaaneed adigoo gurigaaga ka fadhiya.</p>
+  </div>
+
+  <!-- Footer Section -->
+  <footer id="contact">
+    <div class="footer-content">
+      <p>&copy; 2025 National Identification & Registration Authority (NIRA). Dhamaan xuquuqda waxaa iska leh.</p>
+      <div class="footer-links">
+        <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a> | 
+        <a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a> | 
+        <a href="https://wa.me/252619655335?text=Hay'ada Nira"><i class="fas fa-phone-alt"></i>Contact us</a>
+      </div>
+      <p><a href="#">Group 1</a> | <a href="#">BSE1</a> | <a href="#">NIRA System Somalia</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== MODAL FUNCTIONS =====
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
+      
+      // Auto-generate NIC number for registration form
+      if (modalId === 'registerModal') {
+        generateNICNumber();
+      }
+    }
+    
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+      document.body.style.overflow = 'auto'; // Re-enable scrolling
+      
+      // Reset forms
+      if (modalId === 'loginModal') {
+        document.getElementById('loginForm').reset();
+        hideErrorMessages('loginForm');
+        document.getElementById('loginSuccessMessage').classList.remove('show');
+      } else if (modalId === 'registerModal') {
+        document.getElementById('registerForm').reset();
+        hideErrorMessages('registerForm');
+        document.getElementById('registerSuccessMessage').classList.remove('show');
+        generateNICNumber(); // Generate new NIC number
+      } else if (modalId === 'searchModal') {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchResults').classList.remove('active');
+        document.getElementById('searchResults').innerHTML = '';
+        document.getElementById('searchError').classList.remove('show');
+      }
+    }
+    
+    // Close modal when clicking outside of it
+    window.addEventListener('click', function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          closeModal(modal.id);
+        }
+      });
+    });
+    
+    // ===== UTILITY FUNCTIONS =====
+    function generateNICNumber() {
+      const prefix = 'NIRA-';
+      const randomNum = Math.floor(1000000 + Math.random() * 9000000);
+      document.getElementById('nicNumber').value = prefix + randomNum;
+    }
+    
+    function hideErrorMessages(formId) {
+      const form = document.getElementById(formId);
+      const errorMessages = form.querySelectorAll('.error-message');
+      errorMessages.forEach(error => {
+        error.classList.remove('show');
+      });
+    }
+    
+    function showError(elementId, message) {
+      const errorElement = document.getElementById(elementId);
+      errorElement.textContent = message;
+      errorElement.classList.add('show');
+    }
+    
+    function validateRequired(fieldId, errorId, fieldName) {
+      const field = document.getElementById(fieldId);
+      if (!field.value.trim()) {
+        showError(errorId, `Fadlan geli ${fieldName}.`);
+        return false;
+      }
+      return true;
+    }
+    
+    // ===== LOGIN FORM HANDLING =====
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Reset previous errors
+      hideErrorMessages('loginForm');
+      
+      // Validate inputs
+      let isValid = true;
+      isValid = validateRequired('username', 'usernameError', 'username-kaaga') && isValid;
+      isValid = validateRequired('password', 'passwordError', 'password-kaaga') && isValid;
+      
+      if (!isValid) {
+        return;
+      }
+      
+      // Show success message
+      const successMessage = document.getElementById('loginSuccessMessage');
+      successMessage.classList.add('show');
+      
+      // Simulate login process
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Login...';
+      submitBtn.disabled = true;
+      
+      // Simulate API call
+      setTimeout(() => {
+        // In a real application, this would be an AJAX call to your PHP backend
+        console.log('Login attempt with:', {
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value,
+          userType: document.getElementById('userType').value
+        });
+        
+        // Redirect after successful login (simulated)
+        setTimeout(() => {
+          closeModal('loginModal');
+          alert('Login successful! Welcome to NIRA System.');
+        }, 1000);
+        
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }, 1500);
+    });
+    
+    // ===== REGISTRATION FORM HANDLING =====
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Reset previous errors
+      hideErrorMessages('registerForm');
+      
+      // Validate required inputs
+      let isValid = true;
+      isValid = validateRequired('fullName', 'fullNameError', 'magacaaga oo dhan') && isValid;
+      isValid = validateRequired('dob', 'dobError', 'taariikhda dhalashada') && isValid;
+      isValid = validateRequired('gender', 'genderError', 'jinsiga') && isValid;
+      isValid = validateRequired('citizenship', 'citizenshipError', 'muwaadininta') && isValid;
+      
+      // Validate date (not in future)
+      const dob = document.getElementById('dob').value;
+      if (dob) {
+        const dobDate = new Date(dob);
+        const today = new Date();
+        if (dobDate > today) {
+          showError('dobError', 'Taariikhda dhalashadu ma noqon karto mustaqbalka.');
+          isValid = false;
+        }
+      }
+      
+      if (!isValid) {
+        return;
+      }
+      
+      // Prepare data for submission
+      const formData = {
+        full_name: document.getElementById('fullName').value,
+        dob: document.getElementById('dob').value,
+        gender: document.getElementById('gender').value,
+        marital_status: document.getElementById('maritalStatus').value,
+        citizenship: document.getElementById('citizenship').value,
+        mother_name: document.getElementById('motherName').value,
+        address: document.getElementById('address').value,
+        phone_number: document.getElementById('phone').value,
+        occupation: document.getElementById('occupation').value,
+        additional_info: document.getElementById('additionalInfo').value,
+        nic_number: document.getElementById('nicNumber').value,
+        date_created: new Date().toISOString()
+      };
+      
+      // Show loading state
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kaydinaya...';
+      submitBtn.disabled = true;
+      
+      // Simulate API call to save to database
+      setTimeout(() => {
+        // In a real application, this would be an AJAX call to your PHP backend
+        console.log('Registration data:', formData);
+        
+        // Show success message
+        const successMessage = document.getElementById('registerSuccessMessage');
+        successMessage.classList.add('show');
+        
+        // Reset form after successful registration
+        setTimeout(() => {
+          document.getElementById('registerForm').reset();
+          generateNICNumber(); // Generate new NIC number for next registration
+          successMessage.classList.remove('show');
+          
+          // Scroll to success message
+          successMessage.scrollIntoView({ behavior: 'smooth' });
+        }, 3000);
+        
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }, 2000);
+    });
+    
+    // ===== SEARCH FUNCTIONALITY =====
+    function searchRecord() {
+      const searchInput = document.getElementById('searchInput').value.trim();
+      const searchError = document.getElementById('searchError');
+      const searchResults = document.getElementById('searchResults');
+      
+      // Reset previous state
+      searchError.classList.remove('show');
+      searchResults.classList.remove('active');
+      searchResults.innerHTML = '';
+      
+      // Validate input
+      if (!searchInput) {
+        showError('searchError', 'Fadlan geli lambarka aqoonsiga.');
+        return;
+      }
+      
+      // Show loading state
+      searchResults.innerHTML = `
+        <div style="text-align: center; padding: 30px;">
+          <i class="fas fa-spinner fa-spin fa-2x" style="color: var(--primary-color);"></i>
+          <p style="margin-top: 15px;">Raadinaya macluumaadka...</p>
+        </div>
+      `;
+      searchResults.classList.add('active');
+      
+      // Simulate API call to search in database
+      setTimeout(() => {
+        // Sample data - in real application, this would come from your PHP backend
+        const sampleRecords = [
+          {
+            id: 1,
+            full_name: "Axmed Maxamed Cali",
+            nic_number: "NIRA-789456123",
+            dob: "1985-06-15",
+            gender: "Male",
+            marital_status: "Doob",
+            citizenship: "Muwaadin",
+            mother_name: "Fadumo Cali Xuseen",
+            address: "Mogadishu, Hodan District",
+            phone_number: "+252 61 1234567",
+            occupation: "Engineer",
+            date_created: "2023-05-10"
+          },
+          {
+            id: 2,
+            full_name: "Sahra Cabdi Xasan",
+            nic_number: "NIRA-456789321",
+            dob: "1992-11-22",
+            gender: "Female",
+            marital_status: "Xaas",
+            citizenship: "Muwaadin",
+            mother_name: "Zahra Maxamed",
+            address: "Hargeisa, Gaarisa District",
+            phone_number: "+252 63 9876543",
+            occupation: "Teacher",
+            date_created: "2023-07-18"
+          }
+        ];
+        
+        // Find matching record
+        const foundRecord = sampleRecords.find(record => 
+          record.nic_number.toLowerCase().includes(searchInput.toLowerCase()) ||
+          record.full_name.toLowerCase().includes(searchInput.toLowerCase())
+        );
+        
+        if (foundRecord) {
+          // Display the found record
+          searchResults.innerHTML = `
+            <div class="result-item">
+              <p><span class="result-label">Magaca:</span> ${foundRecord.full_name}</p>
+              <p><span class="result-label">Lambarka Aqoonsiga:</span> ${foundRecord.nic_number}</p>
+              <p><span class="result-label">Taariikhda Dhalashada:</span> ${new Date(foundRecord.dob).toLocaleDateString('so-SO')}</p>
+              <p><span class="result-label">Jinsiga:</span> ${foundRecord.gender === 'Male' ? 'Lab' : 'Dhedig'}</p>
+              <p><span class="result-label">Xaaska:</span> ${foundRecord.marital_status}</p>
+              <p><span class="result-label">Muwaadininta:</span> ${foundRecord.citizenship}</p>
+              <p><span class="result-label">Magaca Hooyada:</span> ${foundRecord.mother_name}</p>
+              <p><span class="result-label">Cinwaanka:</span> ${foundRecord.address}</p>
+              <p><span class="result-label">Lambarka Taleefanka:</span> ${foundRecord.phone_number}</p>
+              <p><span class="result-label">Shaqada:</span> ${foundRecord.occupation}</p>
+              <p><span class="result-label">Taariikhda Diiwaangelinta:</span> ${new Date(foundRecord.date_created).toLocaleDateString('so-SO')}</p>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+              <button class="btn" onclick="printRecord()" style="margin-right: 10px;">
+                <i class="fas fa-print"></i> Print
+              </button>
+              <button class="btn btn-secondary" onclick="closeModal('searchModal')">
+                <i class="fas fa-times"></i> Xidh
+              </button>
+            </div>
+          `;
+        } else {
+          // No record found
+          searchResults.innerHTML = `
+            <div class="no-results">
+              <i class="fas fa-search fa-2x" style="color: var(--text-light); margin-bottom: 15px;"></i>
+              <p>Lambarka aqoonsiga "${searchInput}" lama helin.</p>
+              <p>Fadlan hubi inaad gelisay lambarka saxda ah.</p>
+            </div>
+          `;
+        }
+      }, 1500);
+    }
+    
+    function printRecord() {
+      alert('Printing record...');
+      // In a real application, this would open a print dialog
+    }
+    
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', function() {
+      // Generate initial NIC number
+      generateNICNumber();
+      
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          if (this.getAttribute('href').startsWith('#') && this.getAttribute('href') !== '#') {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 100,
+                behavior: 'smooth'
+              });
+            }
+          }
+        });
+      });
+      
+      // Statistics animation
+      const statNumbers = document.querySelectorAll('.stat-number');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const element = entry.target;
+            const originalText = element.textContent;
+            
+            if (originalText.includes('M+') || originalText.includes('%')) {
+              return;
+            }
+            
+            const target = parseInt(originalText.replace(/[^0-9]/g, ''));
+            let current = 0;
+            const increment = target / 50;
+            
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                element.textContent = originalText;
+                clearInterval(timer);
+              } else {
+                element.textContent = Math.floor(current);
+              }
+            }, 30);
+            
+            observer.unobserve(element);
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      statNumbers.forEach(number => observer.observe(number));
+    });
+  </script>
+</body>
+</html>
